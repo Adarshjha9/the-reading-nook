@@ -1,0 +1,5 @@
+- [ ] Build the eBook storefront with book previews, gallery, and guest cart.
+- [ ] Add Lovable Cloud catalog, orders, admin roles, and secure cover/PDF storage.
+- [ ] Build email-only admin login and book/order dashboard for the supplied admin address.
+- [ ] Connect Razorpay, verify payments, and unlock temporary downloads — waiting because the connection prompt was declined.
+- [ ] Verify storefront/admin presentation, tests, metadata, logs, and commit all changes.

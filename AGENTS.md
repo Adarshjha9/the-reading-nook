@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Use Lovable Cloud with public catalog and owner/admin-protected order operations; keep downloadable PDFs in private object storage. This fits the requested public storefront and restricted admin/download access.
+- Never mark an order paid or create a download link until a payment provider confirms the payment server-side; do not simulate payment when Razorpay is not connected.

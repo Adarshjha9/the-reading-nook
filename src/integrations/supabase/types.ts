@@ -14,13 +14,157 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      books: {
+        Row: {
+          category: string
+          cover_image_paths: string[]
+          created_at: string
+          description: string
+          id: string
+          is_published: boolean
+          page_count: number
+          pdf_storage_path: string | null
+          price_cents: number
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          category?: string
+          cover_image_paths?: string[]
+          created_at?: string
+          description?: string
+          id?: string
+          is_published?: boolean
+          page_count?: number
+          pdf_storage_path?: string | null
+          price_cents: number
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          cover_image_paths?: string[]
+          created_at?: string
+          description?: string
+          id?: string
+          is_published?: boolean
+          page_count?: number
+          pdf_storage_path?: string | null
+          price_cents?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      order_items: {
+        Row: {
+          book_id: string | null
+          book_title: string
+          created_at: string
+          id: string
+          order_id: string
+          unit_price_cents: number
+        }
+        ComputedFields: never
+        Insert: {
+          book_id?: string | null
+          book_title: string
+          created_at?: string
+          id?: string
+          order_id: string
+          unit_price_cents: number
+        }
+        Update: {
+          book_id?: string | null
+          book_title?: string
+          created_at?: string
+          id?: string
+          order_id?: string
+          unit_price_cents?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_items_book_id_fkey"
+            columns: ["book_id"]
+            isOneToOne: false
+            referencedRelation: "books"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orders: {
+        Row: {
+          created_at: string
+          customer_email: string
+          customer_name: string
+          id: string
+          paid_at: string | null
+          razorpay_order_id: string | null
+          razorpay_payment_id: string | null
+          status: string
+          total_cents: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          customer_email: string
+          customer_name: string
+          id?: string
+          paid_at?: string | null
+          razorpay_order_id?: string | null
+          razorpay_payment_id?: string | null
+          status?: string
+          total_cents: number
+        }
+        Update: {
+          created_at?: string
+          customer_email?: string
+          customer_name?: string
+          id?: string
+          paid_at?: string | null
+          razorpay_order_id?: string | null
+          razorpay_payment_id?: string | null
+          status?: string
+          total_cents?: number
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          role: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: { Args: { _role: string; _user_id: string }; Returns: boolean }
     }
     Enums: {
       [_ in never]: never
