@@ -70,42 +70,58 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --font-sans: "DM Sans", sans-serif;
+  --font-serif: "DM Serif Display", Georgia, serif;
+  --color-cover-sage: var(--cover-sage);
+  --color-cover-saffron: var(--cover-saffron);
+  --color-cover-rose: var(--cover-rose);
+  --color-cover-sky: var(--cover-sky);
+  --color-cover-plum: var(--cover-plum);
+  --color-cover-ink: var(--cover-ink);
+  --color-cover-light: var(--cover-light);
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --radius: 0.5rem;
+  --background: oklch(0.987 0.008 92);
+  --foreground: oklch(0.19 0.018 168);
+  --card: oklch(0.998 0.003 92);
+  --card-foreground: oklch(0.19 0.018 168);
+  --popover: oklch(0.998 0.003 92);
+  --popover-foreground: oklch(0.19 0.018 168);
+  --primary: oklch(0.39 0.075 163);
+  --primary-foreground: oklch(0.98 0.01 92);
+  --secondary: oklch(0.94 0.028 158);
+  --secondary-foreground: oklch(0.29 0.045 165);
+  --muted: oklch(0.955 0.012 92);
+  --muted-foreground: oklch(0.49 0.025 165);
+  --accent: oklch(0.88 0.075 38);
+  --accent-foreground: oklch(0.29 0.045 35);
   --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --destructive-foreground: oklch(0.984 0.003 92);
+  --border: oklch(0.89 0.018 155);
+  --input: oklch(0.89 0.018 155);
+  --ring: oklch(0.62 0.08 163);
+  --cover-sage: oklch(0.87 0.08 158);
+  --cover-saffron: oklch(0.87 0.12 76);
+  --cover-rose: oklch(0.87 0.08 25);
+  --cover-sky: oklch(0.85 0.07 220);
+  --cover-plum: oklch(0.42 0.09 320);
+  --cover-ink: oklch(0.19 0.018 168);
+  --cover-light: oklch(0.98 0.01 92);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --sidebar: oklch(0.976 0.012 92);
+  --sidebar-foreground: oklch(0.19 0.018 168);
+  --sidebar-primary: oklch(0.39 0.075 163);
+  --sidebar-primary-foreground: oklch(0.98 0.01 92);
+  --sidebar-accent: oklch(0.94 0.028 158);
+  --sidebar-accent-foreground: oklch(0.29 0.045 165);
+  --sidebar-border: oklch(0.89 0.018 155);
+  --sidebar-ring: oklch(0.62 0.08 163);
 }
 
 .dark {
@@ -142,6 +158,37 @@
   --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+html {
+  font-family: var(--font-sans);
+  color-scheme: light;
+}
+
+.book-cover-ornament {
+  position: absolute;
+  inset: 12% 10%;
+  border: 1px solid currentColor;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.book-cover-ornament::before,
+.book-cover-ornament::after {
+  position: absolute;
+  content: "";
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: currentColor;
+}
+
+.book-cover-ornament::before {
+  top: 18%;
+}
+
+.book-cover-ornament::after {
+  bottom: 18%;
 }
 
 @layer base {
